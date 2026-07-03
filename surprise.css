@@ -1,0 +1,237 @@
+/* ===========================
+   GLOBAL
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ===========================
+   MAIN LAYOUT
+=========================== */
+
+.photo-page{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+/* ===========================
+   GLASS CARD
+=========================== */
+
+.photo-content{
+    display:flex;
+    align-items:center;
+    gap:50px;
+
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+
+    border-radius:25px;
+    padding:40px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+
+    max-width:1000px;
+    width:100%;
+
+    animation:fadeIn 1.2s ease;
+    opacity: 0;
+transform: translateY(20px);
+animation: fadeIn 1s ease forwards;
+}
+
+/* ===========================
+   IMAGE WRAPPER (IMPORTANT)
+=========================== */
+
+.image-wrapper{
+    position:relative;
+    width:340px;
+    height:460px;
+}
+
+/* ===========================
+   BLUR BACKGROUND LAYER
+=========================== */
+
+.bg-blur{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    filter:blur(18px) brightness(0.7);
+    transform:scale(1.2);
+
+    border-radius:22px;
+    z-index:1;
+}
+
+/* ===========================
+   MAIN IMAGE (FOCUS)
+=========================== */
+
+.main-photo{
+    position:relative;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    border-radius:22px;
+    border:5px solid rgba(255,255,255,0.9);
+
+    z-index:2;
+
+    box-shadow:
+        0 0 25px rgba(255,215,0,0.35),
+        0 20px 60px rgba(0,0,0,0.6);
+
+    filter:contrast(1.08) saturate(1.1) brightness(1.02);
+
+    transition:all 0.5s ease;
+
+    animation:zoomIn 1.2s ease;
+}
+
+/* ===========================
+   HOVER EFFECT (FIXED)
+=========================== */
+
+.main-photo:hover{
+    transform:scale(1.05);
+    filter:contrast(1.15) saturate(1.2) brightness(1.05);
+
+    box-shadow:
+        0 0 35px rgba(255,215,0,0.6),
+        0 25px 80px rgba(0,0,0,0.7);
+}
+
+/* ===========================
+   TEXT AREA
+=========================== */
+
+.text-area{
+    color:white;
+    flex:1;
+}
+
+.text-area h1{
+    font-size:42px;
+    color:#FFD700;
+    margin-bottom:20px;
+}
+
+#typingText{
+    font-size:20px;
+    line-height:1.8;
+    min-height:120px;
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes zoomIn{
+    from{
+        transform:scale(1.1);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* ===========================
+   FLOATING HEARTS
+=========================== */
+
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    font-size:20px;
+    animation:floatUp 6s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(100vh) scale(0.8);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:900px){
+    .photo-content{
+        flex-direction:column;
+        text-align:center;
+        gap:25px;
+    }
+
+    .main-photo{
+        width:250px;
+        height:330px;
+    }
+
+    .text-area h1{
+        font-size:30px;
+    }
+
+    #typingText{
+        font-size:16px;
+    }
+}
+
+body{
+    cursor: pointer;
+}
+
+body::before{
+    content: "❤️ ❤️ ❤️ ❤️ ❤️";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    font-size: 30px;
+    text-align: center;
+    top: 0;
+    left: 0;
+}
